@@ -36,9 +36,18 @@ When a friend sends you a Reel, the app pauses it and shows a black screen with 
 
 ## Download
 
-1. Open the [latest release](../../releases/latest) and download the `.apk` files you want.
-2. Open the file on your phone and allow installing from this source.
-3. Sign in once. Your session is kept.
+Tap to download directly (always the latest version):
+
+| | |
+|---|---|
+| 📩 **Instagram DMs** | [Instagram-DMs.apk](https://github.com/ahmedelkali421-cpu/dm-only/releases/latest/download/Instagram-DMs.apk) |
+| 💬 **Facebook Messages** | [Facebook-Messages.apk](https://github.com/ahmedelkali421-cpu/dm-only/releases/latest/download/Facebook-Messages.apk) |
+| ▶️ **YouTube No Shorts** | [YouTube-No-Shorts.apk](https://github.com/ahmedelkali421-cpu/dm-only/releases/latest/download/YouTube-No-Shorts.apk) |
+
+1. Open the downloaded file on your phone and allow installing from this source.
+2. Sign in once. Your session is kept.
+
+All files, checksums and release notes are on the [Releases page](../../releases/latest).
 
 **Coming from the official app and don't know your password?** In the official Instagram or Facebook app: **Accounts Center → Password and security → Change password → Forgot your password?** Then save the new password in your password manager.
 
