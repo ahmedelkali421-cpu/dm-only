@@ -82,7 +82,15 @@ Code comments are in Arabic, the language of the original author.
 
 ### Verify the files you downloaded
 
-Each release lists the **SHA-256** of every APK in `SHA256SUMS.txt`, with a VirusTotal link for each file. To check a file on Windows:
+VirusTotal reports for the current release (1.8):
+
+| File | SHA-256 | Scan |
+|---|---|---|
+| `Instagram-DMs.apk` | `f459f964fb3257e56001014bfab8f077bd5d3842045bc493fe8c02e55d92931a` | [VirusTotal](https://www.virustotal.com/gui/file/f459f964fb3257e56001014bfab8f077bd5d3842045bc493fe8c02e55d92931a) |
+| `Facebook-Messages.apk` | `79e8542fe9aafc8be4d386c0e44b2523b87faff9890fc5645d829c5e76ec83fd` | [VirusTotal](https://www.virustotal.com/gui/file/79e8542fe9aafc8be4d386c0e44b2523b87faff9890fc5645d829c5e76ec83fd) |
+| `YouTube-No-Shorts.apk` | `593ba6c14f56b530bb440f0f7b0f4e9c9467a0cbde9d36ea72f6d14c23258acb` | [VirusTotal](https://www.virustotal.com/gui/file/593ba6c14f56b530bb440f0f7b0f4e9c9467a0cbde9d36ea72f6d14c23258acb) |
+
+Each release also lists these hashes in `SHA256SUMS.txt`. To check a downloaded file on Windows:
 
 ```
 certutil -hashfile Instagram-DMs.apk SHA256
