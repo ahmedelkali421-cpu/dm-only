@@ -1,0 +1,24 @@
+/* تعمل هذه القواعد فقط بعد تسجيل الدخول */
+
+/* انستغرام: أزرار الرئيسية والاستكشاف والريلز */
+html[data-dm-only="instagram"] a[href="/"],
+html[data-dm-only="instagram"] a[href^="/explore"],
+html[data-dm-only="instagram"] a[href^="/reels"] {
+  display: none !important;
+}
+
+/* زر الإشعارات (حسب لغة الحساب) */
+html[data-dm-only="instagram"] a:has(svg[aria-label="Notifications"]),
+html[data-dm-only="instagram"] a:has(svg[aria-label="Notificaciones"]),
+html[data-dm-only="instagram"] a:has(svg[aria-label="الإشعارات"]) {
+  display: none !important;
+}
+
+/* فيسبوك: الشريط العلوي كاملا (الرئيسية، الفيديو، الإشعارات...) */
+html[data-dm-only="facebook"] {
+  --header-height: 0px !important;
+}
+
+html[data-dm-only="facebook"] [role="banner"] {
+  display: none !important;
+}

@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dmonly.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.dmonly.app'
+        minSdk 30
+        targetSdk 36
+        versionCode 9
+        versionName '1.8'
+    }
+
+    // مفتاح التوقيع محفوظ خارج المشروع ولا يُرفع إلى GitHub أبدا
+    def signingDir = new File(System.getProperty('user.home'), 'dmonly-signing')
+    def signingFile = new File(signingDir, 'keystore.properties')
+    if (signingFile.exists()) {
+        def signing = new Properties()
+        signingFile.withInputStream { signing.load(it) }
+        signingConfigs {
+            release {
+                storeFile new File(signingDir, signing.storeFile)
+                storePassword signing.storePassword
+                keyAlias signing.keyAlias
+                keyPassword signing.keyPassword
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+
+    // تطبيقات منفصلة من نفس الكود
+    flavorDimensions 'site'
+    productFlavors {
+        instagram {
+            dimension 'site'
+            applicationIdSuffix '.instagram'
+        }
+        messenger {
+            dimension 'site'
+            applicationIdSuffix '.messenger'
+        }
+        youtube {
+            dimension 'site'
+            applicationIdSuffix '.youtube'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

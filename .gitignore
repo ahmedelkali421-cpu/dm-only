@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+*.apk
+release/
+.vscode/
+.idea/
+
+# مفاتيح التوقيع لا تُرفع أبدا
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,47 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rule tests
+        run: |
+          javac -encoding UTF-8 -d out \
+            android/app/src/main/java/com/dmonly/app/Site.java \
+            android/app/src/main/java/com/dmonly/app/FileTypes.java \
+            tests/com/dmonly/app/*.java
+          java -cp out com.dmonly.app.SiteTest
+          java -cp out com.dmonly.app.FileTypesTest
+          node tests/extension-test.js extension
+          node tests/ios-test.js ios/dm-only.user.js
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.5.0"
+
+      - name: Build the three apps (debug)
+        working-directory: android
+        run: gradle assembleDebug --console=plain
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug-apks
+          path: android/app/build/outputs/apk/*/debug/*.apk
